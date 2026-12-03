@@ -74,9 +74,11 @@ function setupLinks() {
   const dismissOutsideMenu = (event) => {
     if (!menu?.classList.contains('open')) return;
     const path = event.composedPath();
-    if (!path.includes(menu) && !path.includes(menuButton)) closeMenu();
+    if (path.includes(menu) || path.includes(menuButton)) return;
+    if (event.type === 'touchend') event.preventDefault();
+    closeMenu();
   };
-  document.addEventListener('pointerup', dismissOutsideMenu, { capture: true });
+  document.addEventListener('touchend', dismissOutsideMenu, { capture: true, passive: false });
   document.addEventListener('click', dismissOutsideMenu, { capture: true });
 
   document.addEventListener('keydown', (event) => {
