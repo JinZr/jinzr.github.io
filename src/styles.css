@@ -706,15 +706,12 @@ h2 {
 }
 
 .thesis-arrow {
-  display: grid;
-  place-items: center;
   width: 26px;
   height: 26px;
+  flex-shrink: 0;
   margin-left: auto;
   border: 1px solid color-mix(in srgb, currentColor 23%, transparent);
   border-radius: 50%;
-  font: 16px/1 var(--md-ref-typeface-plain);
-  letter-spacing: 0;
 }
 
 .thesis-tile .tile-support {
