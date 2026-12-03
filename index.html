@@ -12,7 +12,7 @@
     <meta name="twitter:description" content="Personal homepage of Zengrui Jin." />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#111318" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#f9f9ff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#f4f6fa" media="(prefers-color-scheme: light)" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -21,12 +21,13 @@
     <link rel="apple-touch-icon" href="./icons/Icon-512.webp" />
     <link rel="manifest" href="./manifest.json" />
     <title>Zengrui Jin</title>
-    <script type="module" crossorigin src="./site-assets/index-mujeBm0W.js"></script>
-    <link rel="stylesheet" crossorigin href="./site-assets/index-C5AhuODO.css">
+    <script type="module" crossorigin src="./site-assets/index-BXaRbjIx.js"></script>
+    <link rel="stylesheet" crossorigin href="./site-assets/index-B6X3eBpU.css">
   </head>
   <body>
     <div id="app">
       <header class="top-app-bar">
+        <div class="app-affiliation">Postdoctoral Researcher <span>·</span> Tsinghua University</div>
         <div class="app-title">Zengrui Jin</div>
         <div class="app-bar-toolbar">
           <nav class="top-actions" aria-label="Profile links">
@@ -81,7 +82,6 @@
             <md-icon>&#xf0d3;</md-icon>
             <h1 id="bio-title">Biography</h1>
           </div>
-          <md-divider></md-divider>
           <div class="section-body bio-body">
             <div class="section-panel">
               <p>
@@ -103,14 +103,13 @@
               <md-icon class="email-trailing">&#xe14d;</md-icon>
             </button>
             <a class="content-tile action-tile thesis-tile" href="https://www.proquest.com/openview/c516344e47cb916fa89781235f33d445/1?pq-origsite=gscholar&cbl=2026366&diss=y" target="_blank" rel="noopener">
+              <span class="thesis-label">
+                <md-icon aria-hidden="true">&#xe666;</md-icon>
+                Ph.D. Thesis
+                <span class="thesis-arrow" aria-hidden="true">↗</span>
+              </span>
               <span class="tile-title">Adversarial and Reinforcement Learning Based Data Augmentation for Dysarthric and Elderly Speech Recognition</span>
               <span class="tile-support">Supervisor: Prof. Xunying Liu</span>
-              <span class="metadata-row">
-                <span class="metadata-chip">
-                  <md-icon>&#xe666;</md-icon>
-                  Ph.D. Thesis
-                </span>
-              </span>
             </a>
           </div>
         </section>
@@ -119,10 +118,9 @@
           <div class="section-header">
             <md-icon>&#xeb81;</md-icon>
             <h2 id="publications-title">Selected Publications</h2>
-          </div>
-          <md-divider></md-divider>
-          <div class="section-body">
             <div id="publication-filters" class="filter-panel" aria-label="Publication themes"></div>
+          </div>
+          <div class="section-body">
             <div id="publication-list" class="tile-stack" aria-live="polite">
               <md-circular-progress indeterminate></md-circular-progress>
             </div>
@@ -134,7 +132,6 @@
             <md-icon>&#xe86f;</md-icon>
             <h2 id="contrib-title">Contribution to Open Source</h2>
           </div>
-          <md-divider></md-divider>
           <div class="section-body">
             <div class="tile-stack">
               <a class="content-tile contrib-tile" href="https://github.com/JinZr/sleep2vec" target="_blank" rel="noopener">
@@ -158,7 +155,6 @@
             <md-icon>&#xea70;</md-icon>
             <h2 id="service-title">Academic Service</h2>
           </div>
-          <md-divider></md-divider>
           <div class="section-body">
             <div id="service-list" class="tile-stack" aria-live="polite">
               <md-circular-progress indeterminate></md-circular-progress>
@@ -171,7 +167,6 @@
             <md-icon>&#xe3af;</md-icon>
             <h2 id="gallery-title">My Polaroid Gallery</h2>
           </div>
-          <md-divider></md-divider>
           <div class="section-body">
             <div class="gallery-panel">
               <div class="gallery-grid" id="gallery-wrapper" aria-label="Polaroid gallery">
