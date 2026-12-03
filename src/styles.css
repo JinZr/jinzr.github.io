@@ -825,13 +825,15 @@ h2 {
 
 .filter-panel {
   display: flex;
+  min-width: 0;
   order: 1;
 }
 
 .theme-segmented-button-set {
   --md-outlined-segmented-button-container-height: 34px;
-  width: 250px;
+  width: 280px;
   max-width: 100%;
+  white-space: nowrap;
   padding: 3px;
   border-radius: 999px;
   background: var(--md-sys-color-surface-container);
