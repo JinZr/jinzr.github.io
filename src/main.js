@@ -46,6 +46,7 @@ function setupLinks() {
   const menu = document.querySelector('#more-menu');
 
   const closeMenu = () => {
+    window.removeEventListener('scroll', closeMenu);
     menu?.classList.remove('open');
     menu?.setAttribute('aria-hidden', 'true');
     menuButton?.setAttribute('aria-expanded', 'false');
@@ -55,6 +56,7 @@ function setupLinks() {
     menu?.classList.add('open');
     menu?.setAttribute('aria-hidden', 'false');
     menuButton?.setAttribute('aria-expanded', 'true');
+    window.addEventListener('scroll', closeMenu, { passive: true });
   };
 
   document.querySelectorAll('[data-link]').forEach((element) => {
