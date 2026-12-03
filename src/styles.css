@@ -295,6 +295,7 @@ md-icon,
   box-shadow: 0 1px var(--hairline), 0 3px 14px rgb(13 33 71 / 5%);
 }
 
+/* Keep the buttons outside the clipped header so they stay visible as it collapses. */
 .app-bar-toolbar {
   position: fixed;
   top: 0;

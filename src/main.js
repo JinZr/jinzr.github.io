@@ -31,50 +31,44 @@ const iconCodepoints = {
   place: 0xf1db,
 };
 
-const openExternal = (url) => {
-  window.open(url, '_blank', 'noopener');
-};
-
 const createIcon = (name) => {
   const icon = document.createElement('md-icon');
   icon.textContent = iconCodepoints[name] ? String.fromCodePoint(iconCodepoints[name]) : name;
   return icon;
 };
 
-function setupLinks() {
+function setupProfileLinks() {
   const menuButton = document.querySelector('#more-menu-button');
   const menu = document.querySelector('#more-menu');
 
-  const closeMenu = () => {
-    window.removeEventListener('scroll', closeMenu);
-    menu?.classList.remove('open');
-    menu?.setAttribute('aria-hidden', 'true');
-    menuButton?.setAttribute('aria-expanded', 'false');
-  };
+  function setMenuOpen(open) {
+    menu.classList.toggle('open', open);
+    menu.setAttribute('aria-hidden', String(!open));
+    menuButton.setAttribute('aria-expanded', String(open));
+    if (open) window.addEventListener('scroll', closeMenu, { passive: true });
+    else window.removeEventListener('scroll', closeMenu);
+  }
 
-  const openMenu = () => {
-    menu?.classList.add('open');
-    menu?.setAttribute('aria-hidden', 'false');
-    menuButton?.setAttribute('aria-expanded', 'true');
-    window.addEventListener('scroll', closeMenu, { passive: true });
-  };
+  function closeMenu() {
+    setMenuOpen(false);
+  }
 
   document.querySelectorAll('[data-link]').forEach((element) => {
     element.addEventListener('click', () => {
-      if (element.closest('#more-menu')) closeMenu();
-      openExternal(element.dataset.link);
+      if (menu.contains(element)) closeMenu();
+      window.open(element.dataset.link, '_blank', 'noopener');
     });
   });
 
-  menuButton?.addEventListener('click', () => {
-    if (menu?.classList.contains('open')) closeMenu();
-    else openMenu();
+  menuButton.addEventListener('click', () => {
+    setMenuOpen(!menu.classList.contains('open'));
   });
 
   const dismissOutsideMenu = (event) => {
-    if (!menu?.classList.contains('open')) return;
+    if (!menu.classList.contains('open')) return;
     const path = event.composedPath();
     if (path.includes(menu) || path.includes(menuButton)) return;
+    // Cancelling touchend suppresses the follow-up click, so the first outside tap only dismisses.
     if (event.type === 'touchend') event.preventDefault();
     closeMenu();
   };
@@ -101,6 +95,7 @@ function setupTopAppBarElevation() {
   };
 
   const updateRange = () => {
+    // The sticky top offset is the negative collapse distance. Cache it between resizes.
     collapseRange = -parseFloat(getComputedStyle(topAppBar).top);
     updateScrolledUnder();
   };
@@ -262,24 +257,24 @@ function renderPublications(items, selectedTheme) {
 function renderPublicationFilters(items) {
   const filters = document.querySelector('#publication-filters');
   const themes = [...new Set(items.map(publicationTheme))];
-  let selectedTheme = themes[0];
+  const defaultTheme = themes[0];
   const themeControl = document.createElement('md-outlined-segmented-button-set');
   themeControl.className = 'theme-segmented-button-set';
 
   const buttons = themes.map((theme) => {
     const button = document.createElement('md-outlined-segmented-button');
     button.setAttribute('label', theme);
-    button.toggleAttribute('selected', theme === selectedTheme);
+    button.toggleAttribute('selected', theme === defaultTheme);
     return button;
   });
 
   themeControl.addEventListener('segmented-button-set-selection', (event) => {
     const list = document.querySelector('#publication-list');
+    // A second selection can arrive mid-animation. Start from the height currently on screen.
     const startHeight = list.getBoundingClientRect().height;
     list.getAnimations().forEach((animation) => animation.cancel());
 
-    selectedTheme = themes[event.detail.index];
-    renderPublications(items, selectedTheme);
+    renderPublications(items, themes[event.detail.index]);
     if (reducedMotion.matches) return;
 
     const endHeight = list.getBoundingClientRect().height;
@@ -291,7 +286,7 @@ function renderPublicationFilters(items) {
 
   themeControl.replaceChildren(...buttons);
   filters.replaceChildren(themeControl);
-  renderPublications(items, selectedTheme);
+  renderPublications(items, defaultTheme);
 }
 
 function buildServiceCard(item) {
@@ -363,6 +358,7 @@ function setupGallery() {
   let viewerPanY = 0;
   let previousPinchDistance = 0;
   let activeTile = null;
+  // Closing the viewer or opening another photo invalidates any full-size image still decoding.
   let imageRequest = 0;
   let tileFrame;
   const viewerPointers = new Map();
@@ -509,6 +505,7 @@ function setupGallery() {
     if (reducedMotion.matches) return {};
     const dialog = viewer.shadowRoot.querySelector('dialog');
     const style = getComputedStyle(dialog);
+    // If Close interrupts opening, animate back from the dialog's current transform and crop.
     const openingProgress = opening ? null : dialog.getAnimations()[0]?.effect.getComputedTiming().progress;
     const interrupted = openingProgress != null;
     if (!interrupted) tileFrame = getTileFrame(dialog);
@@ -622,7 +619,7 @@ function setupGallery() {
 setupZoomLock();
 setupAnalytics();
 setupTopAppBarElevation();
-setupLinks();
+setupProfileLinks();
 setupEmailCopy();
 setupContent();
 setupGallery();
