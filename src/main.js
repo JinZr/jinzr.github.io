@@ -69,11 +69,13 @@ function setupLinks() {
     else openMenu();
   });
 
-  document.addEventListener('click', (event) => {
+  const dismissOutsideMenu = (event) => {
     if (!menu?.classList.contains('open')) return;
     const path = event.composedPath();
     if (!path.includes(menu) && !path.includes(menuButton)) closeMenu();
-  }, { capture: true });
+  };
+  document.addEventListener('pointerup', dismissOutsideMenu, { capture: true });
+  document.addEventListener('click', dismissOutsideMenu, { capture: true });
 
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') closeMenu();

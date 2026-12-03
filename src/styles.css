@@ -95,6 +95,7 @@
   --app-bar-expanded-height: 280px;
   --page-max-width: 1160px;
   --page-gutter: clamp(10px, 2.5vw, 32px);
+  --app-bar-inset: max(var(--page-gutter), calc((100vw - var(--page-max-width)) / 2));
   --card-surface: var(--md-sys-color-surface-container-lowest);
   --hairline: color-mix(in srgb, var(--md-sys-color-outline-variant) 50%, transparent);
   --thesis-accent: #a6c8ff;
@@ -248,7 +249,6 @@ md-icon,
   --app-bar-range: calc(var(--app-bar-expanded-height) - var(--app-bar-collapsed-height));
   --app-bar-collapse: calc(var(--app-bar-range) * var(--app-bar-progress));
   --expanded-title-scale: 4.75;
-  --expanded-title-left: max(var(--page-gutter), calc((100vw - var(--page-max-width)) / 2));
   --expanded-title-lift: -12px;
   position: sticky;
   top: calc(-1 * var(--app-bar-range));
@@ -296,18 +296,18 @@ md-icon,
 }
 
 .app-bar-toolbar {
-  position: sticky;
+  position: fixed;
   top: 0;
+  right: max(12px, var(--app-bar-inset));
+  z-index: 11;
   display: flex;
-  justify-content: flex-end;
   align-items: center;
   height: var(--app-bar-collapsed-height);
-  padding: 0 max(12px, var(--expanded-title-left));
 }
 
 .app-affiliation {
   position: absolute;
-  left: var(--expanded-title-left);
+  left: var(--app-bar-inset);
   bottom: calc(32px + var(--type-title-large-size) * var(--expanded-title-scale) - var(--expanded-title-lift));
   color: var(--md-sys-color-on-surface-variant);
   font-size: 13px;
@@ -334,7 +334,7 @@ md-icon,
   transform-origin: bottom left;
   transform:
     translate(
-      calc((var(--expanded-title-left) - 16px) * var(--app-bar-open)),
+      calc((var(--app-bar-inset) - 16px) * var(--app-bar-open)),
       calc(var(--expanded-title-lift) * var(--app-bar-open))
     )
     scale(calc(var(--app-bar-open) + var(--app-bar-progress) / var(--expanded-title-scale)));
@@ -352,7 +352,7 @@ md-icon,
   box-shadow: 0 3px 12px rgb(13 33 71 / 7%);
 }
 
-.top-app-bar md-filled-button {
+.top-actions md-filled-button {
   --md-filled-button-container-color: var(--md-sys-color-primary-container);
   --md-filled-button-container-height: 36px;
   --md-filled-button-label-text-color: var(--md-sys-color-primary);
@@ -1234,6 +1234,7 @@ div.service-tile:active {
 
   :root {
     --app-bar-expanded-height: 204px;
+    --app-bar-inset: calc(var(--page-gutter) + 8px);
     --type-card-header-size: 23px;
     --card-margin: 12px;
     --card-radius: 19px;
@@ -1257,7 +1258,6 @@ div.service-tile:active {
 
   .top-app-bar {
     --expanded-title-scale: 3;
-    --expanded-title-left: calc(var(--page-gutter) + 8px);
     --expanded-title-lift: 0px;
   }
 
