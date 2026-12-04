@@ -344,7 +344,7 @@ async function setupContent() {
   }
 }
 
-function setupGallery() {
+async function setupGallery(contentReady) {
   const wrapper = document.querySelector('#gallery-wrapper');
   const viewer = document.querySelector('#gallery-viewer');
   const viewerTitle = document.querySelector('#viewer-title');
@@ -591,16 +591,15 @@ function setupGallery() {
       viewerImage.width = item.width;
       viewerImage.height = item.height;
       viewer.style.setProperty('--viewer-image-aspect', item.width / item.height);
-      viewerImage.src = image.currentSrc || image.src;
+      viewerImage.src = image.dataset.src;
       const request = ++imageRequest;
       const opened = viewer.show();
       loadFullImage(publicUrl(item.full), request, opened);
     });
 
     const image = document.createElement('img');
-    image.src = publicUrl(item.image);
+    image.dataset.src = publicUrl(item.image);
     image.alt = `Polaroid photo from ${item.title}`;
-    image.loading = 'lazy';
     image.decoding = 'async';
     image.width = item.width;
     image.height = item.height;
@@ -614,6 +613,17 @@ function setupGallery() {
   });
 
   wrapper.replaceChildren(...tiles);
+
+  // Publications and services load above the gallery and can move it several screens down.
+  await contentReady;
+  const thumbnailObserver = new IntersectionObserver((entries, observer) => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      target.src = target.dataset.src;
+      observer.unobserve(target);
+    }
+  }, { rootMargin: '600px 0px' });
+  wrapper.querySelectorAll('img').forEach((image) => thumbnailObserver.observe(image));
 }
 
 setupZoomLock();
@@ -621,8 +631,8 @@ setupAnalytics();
 setupTopAppBarElevation();
 setupProfileLinks();
 setupEmailCopy();
-setupContent();
-setupGallery();
+const contentReady = setupContent();
+setupGallery(contentReady);
 
 const footer = document.querySelector('.site-footer');
 if (footer) {
