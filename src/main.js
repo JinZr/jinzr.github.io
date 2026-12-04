@@ -86,6 +86,20 @@ function setupTopAppBarElevation() {
   const topAppBar = document.querySelector('.top-app-bar');
   if (!topAppBar) return;
 
+  const art = topAppBar.querySelector('.app-bar-art');
+  const image = art.querySelector('img');
+  const revealMobileBanner = async () => {
+    if (!image.currentSrc.endsWith('/app-bar-background-mobile.webp')) return;
+    try {
+      await image.decode();
+    } catch {
+      return; // Rotating the device can replace the source during decoding.
+    }
+    art.classList.add('banner-ready');
+  };
+  image.addEventListener('load', revealMobileBanner);
+  if (image.complete) revealMobileBanner();
+
   let collapseRange;
 
   const updateScrolledUnder = () => {

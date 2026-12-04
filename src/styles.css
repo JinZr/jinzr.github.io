@@ -265,27 +265,38 @@ md-icon,
   transition: box-shadow 350ms var(--motion-standard);
 }
 
-.top-app-bar::before,
+.app-bar-art,
 .top-app-bar::after {
   position: absolute;
   inset: 0;
-  content: '';
 }
 
-.top-app-bar::before {
-  --banner-image: url('/assets/images/app-bar-background.webp');
+.app-bar-art {
   z-index: -2;
   left: 29%;
-  background:
-    linear-gradient(to top, var(--md-sys-color-surface), transparent 36%),
-    var(--banner-image) center 54% / cover no-repeat;
   mask-image: linear-gradient(90deg, transparent, #000 54%);
   /* Offset most of the header's upward travel for a subtle parallax effect. */
   transform: translateY(calc(var(--app-bar-collapse) * 0.82));
   will-change: transform;
 }
 
+.app-bar-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 54%;
+}
+
+.app-bar-art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--md-sys-color-surface), transparent 36%);
+}
+
 .top-app-bar::after {
+  content: '';
   z-index: -1;
   background: var(--card-surface);
   opacity: var(--app-bar-progress);
@@ -1260,11 +1271,20 @@ div.service-tile:active {
     --expanded-title-lift: 0px;
   }
 
-  .top-app-bar::before {
-    --banner-image: url('/assets/images/app-bar-background-mobile.webp');
+  .app-bar-art {
     left: 0;
-    background-position: center, center 52%;
+    opacity: 0;
+    transition: opacity 300ms ease-out;
     mask-image: linear-gradient(35deg, transparent 34%, #000 86%);
+  }
+
+  .app-bar-art img {
+    object-position: center 52%;
+  }
+
+  /* The solid collapse overlay stays above the photo, including during its fade. */
+  .app-bar-art.banner-ready {
+    opacity: 1;
   }
 
   .app-affiliation {
@@ -1340,7 +1360,7 @@ div.service-tile:active {
     transform: none;
   }
 
-  .top-app-bar::before {
+  .app-bar-art {
     transform: translateY(var(--app-bar-collapse));
   }
 
