@@ -1,7 +1,6 @@
 import '@material/web/button/filled-button.js';
 import '@material/web/button/text-button.js';
 import '@material/web/dialog/dialog.js';
-import '@material/web/icon/icon.js';
 import '@material/web/iconbutton/icon-button.js';
 import '@material/web/labs/segmentedbutton/outlined-segmented-button.js';
 import '@material/web/labs/segmentedbuttonset/outlined-segmented-button-set.js';
@@ -24,16 +23,14 @@ const galleryItems = [
   { image: 'assets/images/egs/egs8.webp', full: 'assets/images/egs_highres/egs8.webp', title: 'Hong Kong SAR', width: 480, height: 584 },
 ];
 
-const iconCodepoints = {
-  auto_stories: 0xe666,
-  calendar_today: 0xe935,
-  asterisk: 0xf525,
-  place: 0xf1db,
-};
-
 const createIcon = (name) => {
-  const icon = document.createElement('md-icon');
-  icon.textContent = iconCodepoints[name] ? String.fromCodePoint(iconCodepoints[name]) : name;
+  const svgNamespace = 'http://www.w3.org/2000/svg';
+  const icon = document.createElementNS(svgNamespace, 'svg');
+  icon.classList.add('site-icon');
+  icon.setAttribute('aria-hidden', 'true');
+  const use = document.createElementNS(svgNamespace, 'use');
+  use.setAttribute('href', `#icon-${name}`);
+  icon.append(use);
   return icon;
 };
 
@@ -250,8 +247,8 @@ function buildPublicationCard(item) {
   if (item.venue || item.year || item.co_first_author) {
     const metadata = document.createElement('span');
     metadata.className = 'metadata-row';
-    if (item.venue) metadata.append(createMetadataChip('auto_stories', item.venue));
-    if (item.year) metadata.append(createMetadataChip('calendar_today', item.year));
+    if (item.venue) metadata.append(createMetadataChip('auto-stories', item.venue));
+    if (item.year) metadata.append(createMetadataChip('calendar-today', item.year));
     if (item.co_first_author) metadata.append(createMetadataChip('asterisk', 'Co-first author'));
     tile.append(metadata);
   }

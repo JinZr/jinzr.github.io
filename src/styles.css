@@ -18,14 +18,6 @@
     U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-@font-face {
-  font-family: 'Material Symbols Outlined';
-  font-display: swap;
-  font-style: normal;
-  font-weight: 100 700;
-  src: url('/assets/fonts/MaterialSymbolsOutlined.woff2') format('woff2');
-}
-
 :root {
   color-scheme: light;
   --md-ref-typeface-brand: 'Google Sans Flex', Roboto, Arial, sans-serif;
@@ -224,23 +216,12 @@ md-outlined-segmented-button-set {
   user-select: none;
 }
 
-md-icon,
-.material-symbols-outlined {
-  --md-icon-font: 'Material Symbols Outlined';
-  font-family: 'Material Symbols Outlined';
-  font-size: 24px;
-  font-weight: 400;
-  font-style: normal;
-  line-height: 1;
-  letter-spacing: 0;
-  text-transform: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  white-space: nowrap;
-  direction: ltr;
-  font-feature-settings: 'liga';
-  -webkit-font-smoothing: antialiased;
+.site-icon {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  fill: currentColor;
 }
 
 .top-app-bar {
@@ -422,10 +403,9 @@ md-filled-button {
   gap: 6px;
 }
 
-.top-action-button md-icon {
+.top-action-button .site-icon {
   width: 18px;
   height: 18px;
-  font-size: 18px;
 }
 
 .top-action-icon-button {
@@ -577,10 +557,9 @@ md-outlined-segmented-button:active {
   background: var(--hairline);
 }
 
-.section-header md-icon {
+.section-header .site-icon {
   width: 24px;
   color: var(--md-sys-color-primary);
-  font-variation-settings: 'wght' 350;
 }
 
 h1,
@@ -712,10 +691,9 @@ h2 {
   text-transform: uppercase;
 }
 
-.thesis-label md-icon {
+.thesis-label .site-icon {
   width: 16px;
   height: 16px;
-  font-size: 16px;
 }
 
 .thesis-arrow {
@@ -779,10 +757,9 @@ h2 {
   font-variant-numeric: tabular-nums;
 }
 
-.metadata-chip md-icon {
+.metadata-chip .site-icon {
   width: var(--metadata-icon-size);
   height: var(--metadata-icon-size);
-  font-size: var(--metadata-icon-size);
   color: currentColor;
 }
 
@@ -800,14 +777,13 @@ h2 {
   border-radius: 50%;
   background: var(--md-sys-color-surface);
   color: var(--md-sys-color-primary);
-  font-size: 18px;
+  padding: 7px;
 }
 
 .email-trailing {
   width: 16px;
   height: 16px;
   color: var(--md-sys-color-on-surface-variant);
-  font-size: 16px;
 }
 
 .email-copy {
@@ -1110,10 +1086,11 @@ div.service-tile:active {
   min-width: 0;
 }
 
-.viewer-location md-icon {
+.viewer-location .site-icon {
   flex: none;
   color: var(--md-sys-color-primary);
-  font-size: 20px;
+  width: 20px;
+  height: 20px;
 }
 
 #viewer-title {
@@ -1364,7 +1341,7 @@ div.service-tile:active {
     transform: translateY(var(--app-bar-collapse));
   }
 
-  .section-header md-icon,
+  .section-header .site-icon,
   .content-tile,
   .gallery-tile,
   .gallery-tile img,
