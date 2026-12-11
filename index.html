@@ -11,8 +11,9 @@
     <meta name="twitter:title" content="Zengrui Jin" />
     <meta name="twitter:description" content="Personal homepage of Zengrui Jin." />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#111318" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#f4f6fa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#10191d" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f6f7f5" media="(prefers-color-scheme: light)" />
+    <link rel="preload" href="./assets/fonts/RobotoSerif-Latin.woff2" as="font" type="font/woff2" crossorigin />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -21,12 +22,21 @@
     <link rel="apple-touch-icon" href="./icons/Icon-512.webp" />
     <link rel="manifest" href="./manifest.json" />
     <title>Zengrui Jin</title>
-    <script type="module" crossorigin src="./site-assets/index-BmYWP4ye.js"></script>
-    <link rel="stylesheet" crossorigin href="./site-assets/index-2H6EDi91.css">
+    <script type="module" crossorigin src="./site-assets/index-CmML6O6s.js"></script>
+    <link rel="stylesheet" crossorigin href="./site-assets/index-CWKBXxUe.css">
   </head>
   <body>
     <!-- Material Symbols Outlined paths from the site's font, including the lighter section headings. -->
     <svg width="0" height="0" aria-hidden="true" style="position: absolute">
+      <symbol id="icon-speech" viewBox="0 0 24 24">
+        <path d="M2 11v2m3-5v8m3-13v18m3-14v10m3-7v4m3-9v14m3-11v8m3-5v2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="icon-health" viewBox="0 0 24 24">
+        <path d="M1 13h4l2-4 3 11 4-17 3 13 2-3h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="icon-camera" viewBox="0 0 24 24">
+        <path d="M4 6.5h3L9 4h6l2 2.5h3a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.5a2 2 0 0 1 2-2ZM16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+      </symbol>
       <symbol id="icon-code" viewBox="0 0 960 960">
         <path d="M320 720 80 480 320 240 377 297 193 481 376 664ZM640 720 583 663 767 479 584 296 640 240 880 480Z"/>
       </symbol>
@@ -63,21 +73,18 @@
       <symbol id="icon-place" viewBox="0 0 960 960">
         <path d="M480 480Q513 480 536.5 456.5Q560 433 560 400Q560 367 536.5 343.5Q513 320 480 320Q447 320 423.5 343.5Q400 367 400 400Q400 433 423.5 456.5Q447 480 480 480ZM480 774Q602 662 661 570.5Q720 479 720 408Q720 299 650.5 229.5Q581 160 480 160Q379 160 309.5 229.5Q240 299 240 408Q240 479 299 570.5Q358 662 480 774ZM480 880Q319 743 239.5 625.5Q160 508 160 408Q160 258 256.5 169Q353 80 480 80Q607 80 703.5 169Q800 258 800 408Q800 508 720.5 625.5Q641 743 480 880ZM480 400Q480 400 480 400Q480 400 480 400Q480 400 480 400Q480 400 480 400Q480 400 480 400Q480 400 480 400Q480 400 480 400Q480 400 480 400Z"/>
       </symbol>
-      <symbol id="icon-calendar-today" viewBox="0 0 960 960">
-        <path d="M200 880Q167 880 143.5 856.5Q120 833 120 800V240Q120 207 143.5 183.5Q167 160 200 160H240V80H320V160H640V80H720V160H760Q793 160 816.5 183.5Q840 207 840 240V800Q840 833 816.5 856.5Q793 880 760 880ZM200 800H760Q760 800 760 800Q760 800 760 800V400H200V800Q200 800 200 800Q200 800 200 800ZM200 320H760V240Q760 240 760 240Q760 240 760 240H200Q200 240 200 240Q200 240 200 240ZM200 320V240Q200 240 200 240Q200 240 200 240Q200 240 200 240Q200 240 200 240V320Z"/>
-      </symbol>
-      <symbol id="icon-asterisk" viewBox="0 0 960 960">
-        <path d="M440 840V576L254 763L197 706L384 520H120V440H384L197 254L254 197L440 384V120H520V384L706 197L763 254L576 440H840V520H576L763 706L706 763L520 576V840Z"/>
-      </symbol>
     </svg>
     <div id="app">
       <header class="top-app-bar">
-        <picture class="app-bar-art">
-          <source media="(max-width: 700px)" srcset="./assets/images/app-bar-background-mobile.webp" />
-          <img src="./assets/images/app-bar-background.webp" alt="" />
-        </picture>
+        <div class="app-bar-art">
+          <img src="./assets/images/egs_highres/egs2.webp" fetchpriority="high" alt="" />
+        </div>
         <div class="app-affiliation">Postdoctoral Researcher <span>·</span> Tsinghua University</div>
         <div class="app-title">Zengrui Jin</div>
+        <button class="banner-photo" type="button" aria-label="View the original Dalian Polaroid" aria-haspopup="dialog">
+          <svg class="site-icon" aria-hidden="true"><use href="#icon-camera"></use></svg>
+          Dalian
+        </button>
       </header>
       <div class="app-bar-toolbar">
         <nav class="top-actions" aria-label="Profile links">
@@ -147,9 +154,12 @@
               <svg class="site-icon email-leading" aria-hidden="true"><use href="#icon-mail"></use></svg>
               <span class="email-copy">
                 <span class="email-address">zengrui.jin0 [at] gmail.com</span>
-                <span class="email-hint">Tap to copy email</span>
+                <span class="email-hint" aria-live="polite">Tap to copy email</span>
               </span>
-              <svg class="site-icon email-trailing" aria-hidden="true"><use href="#icon-copy"></use></svg>
+              <svg class="site-icon email-trailing" viewBox="0 0 24 24" aria-hidden="true">
+                <use href="#icon-copy"></use>
+                <path d="m3 12 6 6L21 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
             </button>
             <a class="content-tile action-tile thesis-tile" href="https://www.proquest.com/openview/c516344e47cb916fa89781235f33d445/1?pq-origsite=gscholar&cbl=2026366&diss=y" target="_blank" rel="noopener">
               <span class="thesis-label">
@@ -170,11 +180,11 @@
           <div class="section-header">
             <svg class="site-icon" aria-hidden="true"><use href="#icon-newspaper"></use></svg>
             <h2 id="publications-title">Selected Publications</h2>
-            <div id="publication-filters" class="filter-panel" aria-label="Publication themes"></div>
+            <div id="publication-filters" class="filter-panel" role="group" aria-label="Publication themes"></div>
           </div>
           <div class="section-body">
             <div id="publication-list" class="tile-stack" aria-live="polite">
-              <md-circular-progress indeterminate></md-circular-progress>
+              <svg class="site-icon loading-signal" role="img" aria-label="Loading publications"><use href="#icon-speech"></use></svg>
             </div>
           </div>
         </section>
@@ -220,18 +230,27 @@
             <h2 id="gallery-title">My Polaroid Gallery</h2>
           </div>
           <div class="section-body">
-            <div class="gallery-panel">
-              <div class="gallery-grid" id="gallery-wrapper" aria-label="Polaroid gallery">
-              </div>
-            </div>
-            <div class="section-panel gallery-note">
-              I have one Polaroid Spectra for shooting B&amp;W film, one SX-70 Sonar, and one SLR680 for regular shooting. My Polaroid camera collection also includes an SLR680 Special Edition (Blue Button Version), an SX-70 Model 2, a 670-AF, and a 670-AF Special Edition (also known as the Blue Button Version).
+            <div class="gallery-panel" id="gallery-wrapper"></div>
+            <div class="camera-collection">
+              <h3>My Polaroid cameras</h3>
+              <dl>
+                <dt>Regular use</dt>
+                <dd>SX-70 Sonar, SLR680</dd>
+                <dt>B&amp;W film</dt>
+                <dd>Spectra</dd>
+                <dt>Also in my collection</dt>
+                <dd>SLR680 Special Edition (Blue Button Version), SX-70 Model 2, 670-AF, 670-AF Special Edition (Blue Button Version)</dd>
+              </dl>
             </div>
           </div>
         </section>
 
         <footer class="site-footer">
-          Last edited on
+          <svg aria-hidden="true" viewBox="0 0 52 24">
+            <use href="#icon-speech" width="24" height="24"></use>
+            <use href="#icon-health" x="28" width="24" height="24"></use>
+          </svg>
+          <span>Last edited on</span>
         </footer>
 
       </main>
@@ -246,7 +265,10 @@
         <div class="viewer-footer">
           <div class="viewer-location">
             <svg class="site-icon" aria-hidden="true"><use href="#icon-place"></use></svg>
-            <h2 id="viewer-title">Photo</h2>
+            <div>
+              <h2 id="viewer-title">Photo</h2>
+              <span id="viewer-caption"></span>
+            </div>
           </div>
           <md-text-button id="viewer-close-button">Close</md-text-button>
         </div>

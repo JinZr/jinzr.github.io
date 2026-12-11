@@ -1,9 +1,6 @@
 import '@material/web/button/filled-button.js';
 import '@material/web/button/text-button.js';
 import '@material/web/dialog/dialog.js';
-import '@material/web/iconbutton/icon-button.js';
-import '@material/web/labs/segmentedbutton/outlined-segmented-button.js';
-import '@material/web/labs/segmentedbuttonset/outlined-segmented-button-set.js';
 import '@material/web/progress/circular-progress.js';
 import './styles.css';
 
@@ -13,14 +10,14 @@ const googleAnalyticsId = 'G-4SJNNRFW4C';
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 const galleryItems = [
-  { image: 'assets/images/egs/egs1.webp', full: 'assets/images/egs_highres/egs1.webp', title: 'Dalian', width: 805, height: 978 },
-  { image: 'assets/images/egs/egs2.webp', full: 'assets/images/egs_highres/egs2.webp', title: 'Dalian', width: 480, height: 584 },
-  { image: 'assets/images/egs/egs3.webp', full: 'assets/images/egs_highres/egs3.webp', title: 'Dalian', width: 480, height: 584 },
-  { image: 'assets/images/egs/egs4.webp', full: 'assets/images/egs_highres/egs4.webp', title: 'Dalian', width: 480, height: 584 },
-  { image: 'assets/images/egs/egs5.webp', full: 'assets/images/egs_highres/egs5.webp', title: 'Hong Kong SAR', width: 480, height: 584 },
-  { image: 'assets/images/egs/egs6.webp', full: 'assets/images/egs_highres/egs6.webp', title: 'Hong Kong SAR', width: 480, height: 584 },
-  { image: 'assets/images/egs/egs7.webp', full: 'assets/images/egs_highres/egs7.webp', title: 'Hong Kong SAR', width: 480, height: 584 },
-  { image: 'assets/images/egs/egs8.webp', full: 'assets/images/egs_highres/egs8.webp', title: 'Hong Kong SAR', width: 480, height: 584 },
+  { id: 1, city: 'Dalian', caption: 'A gull above the lighthouse' },
+  { id: 2, city: 'Dalian', caption: 'Gulls over the bay' },
+  { id: 3, city: 'Dalian', caption: 'Gulls against a blue sky' },
+  { id: 4, city: 'Dalian', caption: 'Boats in the harbour' },
+  { id: 5, city: 'Hong Kong SAR', caption: 'A crossing between high-rises' },
+  { id: 6, city: 'Hong Kong SAR', caption: 'Low clouds over the water' },
+  { id: 7, city: 'Hong Kong SAR', caption: 'White clouds in a deep blue sky' },
+  { id: 8, city: 'Hong Kong SAR', caption: 'A red taxi passing by' },
 ];
 
 const createIcon = (name) => {
@@ -85,24 +82,25 @@ function setupTopAppBarElevation() {
 
   const art = topAppBar.querySelector('.app-bar-art');
   const image = art.querySelector('img');
-  const revealMobileBanner = async () => {
-    if (!image.currentSrc.endsWith('/app-bar-background-mobile.webp')) return;
+  const revealBanner = async () => {
     try {
       await image.decode();
     } catch {
-      return; // Rotating the device can replace the source during decoding.
+      return;
     }
     art.classList.add('banner-ready');
   };
-  image.addEventListener('load', revealMobileBanner);
-  if (image.complete) revealMobileBanner();
+  image.addEventListener('load', revealBanner);
+  if (image.complete) revealBanner();
 
+  const photo = topAppBar.querySelector('.banner-photo');
   let collapseRange;
 
   const updateScrolledUnder = () => {
     const scroll = window.scrollY;
     topAppBar.style.setProperty('--app-bar-progress', Math.min(1, Math.max(0, scroll / collapseRange)));
     topAppBar.classList.toggle('scrolled-under', scroll > collapseRange);
+    photo.toggleAttribute('hidden', scroll > collapseRange / 2);
   };
 
   const updateRange = () => {
@@ -182,11 +180,20 @@ function showToast(message) {
 
 function setupEmailCopy() {
   const tile = document.querySelector('[data-copy-email]');
-  tile?.addEventListener('click', async () => {
+  const hint = tile.querySelector('.email-hint');
+  const originalHint = hint.textContent;
+  let reset;
+  tile.addEventListener('click', async () => {
     const email = tile.dataset.copyEmail;
     try {
       await navigator.clipboard.writeText(email);
-      showToast('Email address copied to clipboard.');
+      tile.classList.add('copied');
+      hint.textContent = 'Email copied';
+      clearTimeout(reset);
+      reset = setTimeout(() => {
+        tile.classList.remove('copied');
+        hint.textContent = originalHint;
+      }, 2000);
     } catch {
       showToast(email);
     }
@@ -212,47 +219,54 @@ function createTextSpan(className, text) {
   return span;
 }
 
-function createMetadataChip(iconName, label) {
-  const chip = document.createElement('span');
-  chip.className = 'metadata-chip';
-  chip.append(createIcon(iconName), document.createTextNode(label));
-  return chip;
-}
-
 function buildPublicationCard(item) {
-  const tile = document.createElement('a');
+  const tile = document.createElement('article');
   tile.className = 'content-tile publication-tile';
-  tile.href = item.link || '#';
-  tile.target = '_blank';
-  tile.rel = 'noopener';
+  const title = document.createElement('a');
+  title.className = 'tile-title';
+  title.href = item.link;
+  title.target = '_blank';
+  title.rel = 'noopener';
+  title.textContent = item.title;
 
-  tile.append(createTextSpan('tile-title', item.title || 'Untitled publication'));
-  if (item.author) {
-    const authors = document.createElement('span');
-    authors.className = 'tile-support';
-    item.author.split(', ').forEach((name, index) => {
-      if (index > 0) authors.append(document.createTextNode(', '));
-      if (name === 'Zengrui Jin') {
-        const self = document.createElement('strong');
-        self.className = 'publication-author-self';
-        self.textContent = name;
-        authors.append(self);
-      } else {
-        authors.append(document.createTextNode(name));
-      }
+  const metadata = createTextSpan('metadata-row', '');
+  metadata.append(createTextSpan('venue', item.venue), createTextSpan('year', item.year));
+  if (item.oral) metadata.append(createTextSpan('distinction', 'Oral'));
+  if (item.co_first_author) metadata.append(createTextSpan('distinction', 'Co-first author'));
+  tile.append(title, metadata);
+  if (item.summary) tile.append(createTextSpan('publication-summary', item.summary));
+
+  const names = item.author.split(', ');
+  const authors = createTextSpan('tile-support', '');
+  const list = document.createElement('span');
+  authors.append(list);
+  const renderAuthors = (expanded) => {
+    list.replaceChildren();
+    let previous = -1;
+    names.forEach((name, index) => {
+      const self = name === 'Zengrui Jin';
+      if (!expanded && !self && index > 1 && index < names.length - 1) return;
+      if (index) list.append(index > previous + 1 ? ', …, ' : ', ');
+      list.append(self ? createTextSpan('publication-author-self', name) : name);
+      previous = index;
     });
-    tile.append(authors);
+  };
+  renderAuthors(names.length <= 10);
+  if (names.length > 10) {
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    const label = `All ${names.length} authors`;
+    toggle.textContent = label;
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.addEventListener('click', () => {
+      const expanded = toggle.getAttribute('aria-expanded') === 'false';
+      renderAuthors(expanded);
+      toggle.setAttribute('aria-expanded', String(expanded));
+      toggle.textContent = expanded ? 'Show fewer' : label;
+    });
+    authors.append(' ', toggle);
   }
-
-  if (item.venue || item.year || item.co_first_author) {
-    const metadata = document.createElement('span');
-    metadata.className = 'metadata-row';
-    if (item.venue) metadata.append(createMetadataChip('auto-stories', item.venue));
-    if (item.year) metadata.append(createMetadataChip('calendar-today', item.year));
-    if (item.co_first_author) metadata.append(createMetadataChip('asterisk', 'Co-first author'));
-    tile.append(metadata);
-  }
-
+  tile.append(authors);
   return tile;
 }
 
@@ -269,34 +283,32 @@ function renderPublicationFilters(items) {
   const filters = document.querySelector('#publication-filters');
   const themes = [...new Set(items.map(publicationTheme))];
   const defaultTheme = themes[0];
-  const themeControl = document.createElement('md-outlined-segmented-button-set');
-  themeControl.className = 'theme-segmented-button-set';
-
   const buttons = themes.map((theme) => {
-    const button = document.createElement('md-outlined-segmented-button');
-    button.setAttribute('label', theme);
-    button.toggleAttribute('selected', theme === defaultTheme);
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.setAttribute('aria-pressed', String(theme === defaultTheme));
+    button.append(createIcon(theme === 'Speech' ? 'speech' : 'health'), theme);
+    button.addEventListener('click', () => {
+      if (button.getAttribute('aria-pressed') === 'true') return;
+      for (const choice of buttons) choice.setAttribute('aria-pressed', String(choice === button));
+      const list = document.querySelector('#publication-list');
+      // A second selection can arrive mid-animation. Start from the height currently on screen.
+      const startHeight = list.getBoundingClientRect().height;
+      list.getAnimations().forEach((animation) => animation.cancel());
+
+      renderPublications(items, theme);
+      if (reducedMotion.matches) return;
+
+      const endHeight = list.getBoundingClientRect().height;
+      list.animate([
+        { height: `${startHeight}px`, opacity: 0, overflow: 'hidden' },
+        { height: `${endHeight}px`, opacity: 1, overflow: 'hidden' },
+      ], { duration: 180, easing: 'cubic-bezier(.2,0,0,1)' });
+    });
     return button;
   });
 
-  themeControl.addEventListener('segmented-button-set-selection', (event) => {
-    const list = document.querySelector('#publication-list');
-    // A second selection can arrive mid-animation. Start from the height currently on screen.
-    const startHeight = list.getBoundingClientRect().height;
-    list.getAnimations().forEach((animation) => animation.cancel());
-
-    renderPublications(items, themes[event.detail.index]);
-    if (reducedMotion.matches) return;
-
-    const endHeight = list.getBoundingClientRect().height;
-    list.animate([
-      { height: `${startHeight}px`, opacity: 0, overflow: 'hidden' },
-      { height: `${endHeight}px`, opacity: 1, overflow: 'hidden' },
-    ], { duration: 180, easing: 'cubic-bezier(.2,0,0,1)' });
-  });
-
-  themeControl.replaceChildren(...buttons);
-  filters.replaceChildren(themeControl);
+  filters.replaceChildren(...buttons);
   renderPublications(items, defaultTheme);
 }
 
@@ -359,6 +371,7 @@ async function setupGallery(contentReady) {
   const wrapper = document.querySelector('#gallery-wrapper');
   const viewer = document.querySelector('#gallery-viewer');
   const viewerTitle = document.querySelector('#viewer-title');
+  const viewerCaption = document.querySelector('#viewer-caption');
   const viewerCanvas = document.querySelector('#viewer-canvas');
   const viewerImage = document.querySelector('#viewer-image');
   const viewerLoading = document.querySelector('#viewer-loading');
@@ -488,16 +501,15 @@ async function setupGallery(contentReady) {
 
   const getTileFrame = (dialog) => {
     const tile = activeTile.getBoundingClientRect();
-    const thumbnail = activeTile.querySelector('img').getBoundingClientRect();
     const canvas = viewerCanvas.getBoundingClientRect();
     const box = dialog.getBoundingClientRect();
-    const scale = Math.max(thumbnail.width / canvas.width, thumbnail.height / canvas.height);
+    const scale = tile.width / canvas.width;
     const centerX = canvas.left - box.left + canvas.width / 2;
     const centerY = canvas.top - box.top + canvas.height / 2;
     const x = tile.left + tile.width / 2 - box.left - centerX * scale;
     const y = tile.top + tile.height / 2 - box.top - centerY * scale;
 
-    // Match the thumbnail's centered cover crop inside the full dialog.
+    // Clip the dialog to the print while it travels to or from its place in the grid.
     const halfWidth = tile.width / (2 * scale);
     const halfHeight = tile.height / (2 * scale);
     const top = centerY - halfHeight;
@@ -519,7 +531,11 @@ async function setupGallery(contentReady) {
     // If Close interrupts opening, animate back from the dialog's current transform and crop.
     const openingProgress = opening ? null : dialog.getAnimations()[0]?.effect.getComputedTiming().progress;
     const interrupted = openingProgress != null;
-    if (!interrupted) tileFrame = getTileFrame(dialog);
+    if (!interrupted) {
+      tileFrame = activeTile ? getTileFrame(dialog) : {
+        transform: 'scale(0.96)', transformOrigin: 'center', opacity: 0,
+      };
+    }
     const dialogFrame = {
       transformOrigin: 'top left',
       transform: interrupted ? style.transform : 'translate3d(0, 0, 0) scale(1)',
@@ -586,44 +602,48 @@ async function setupGallery(contentReady) {
     activeTile = null;
   });
 
-  const tiles = galleryItems.map((item, index) => {
-    const button = document.createElement('button');
-    button.className = 'gallery-tile';
-    if (index === 0) button.classList.add('gallery-tile-featured');
-    button.type = 'button';
-    button.setAttribute('aria-label', `Open full image for ${item.title}`);
-    button.addEventListener('click', () => {
-      activeTile = button;
-      activeTile.classList.add('is-viewing');
-      resetViewerZoom();
-      viewerCanvas.setAttribute('aria-busy', 'true');
-      viewerTitle.textContent = item.title;
-      viewerImage.alt = `Polaroid photo from ${item.title}`;
-      viewerImage.width = item.width;
-      viewerImage.height = item.height;
-      viewer.style.setProperty('--viewer-image-aspect', item.width / item.height);
-      viewerImage.src = image.dataset.src;
-      const request = ++imageRequest;
-      const opened = viewer.show();
-      loadFullImage(publicUrl(item.full), request, opened);
-    });
+  const openPhoto = (item, tile = null) => {
+    activeTile = tile;
+    activeTile?.classList.add('is-viewing');
+    resetViewerZoom();
+    viewerCanvas.setAttribute('aria-busy', 'true');
+    viewerTitle.textContent = item.city;
+    viewerCaption.textContent = item.caption;
+    viewerImage.alt = item.caption;
+    const full = publicUrl(`assets/images/egs_highres/egs${item.id}.webp`);
+    viewerImage.src = tile?.querySelector('img').dataset.src || full;
+    const opened = viewer.show();
+    loadFullImage(full, ++imageRequest, opened);
+  };
 
-    const image = document.createElement('img');
-    image.dataset.src = publicUrl(item.image);
-    image.alt = `Polaroid photo from ${item.title}`;
-    image.decoding = 'async';
-    image.width = item.width;
-    image.height = item.height;
+  document.querySelector('.banner-photo').addEventListener('click', () => openPhoto(galleryItems[1]));
 
-    const label = document.createElement('span');
-    label.className = 'gallery-tile-label';
-    label.textContent = item.title;
+  for (const [city, photos] of Object.entries(Object.groupBy(galleryItems, (item) => item.city))) {
+    const group = document.createElement('section');
+    const heading = document.createElement('h3');
+    heading.textContent = city;
+    const grid = document.createElement('div');
+    grid.className = 'gallery-grid';
+    for (const item of photos) {
+      const button = document.createElement('button');
+      button.className = 'gallery-tile';
+      button.type = 'button';
+      button.setAttribute('aria-label', `View ${item.caption}, ${city}`);
+      button.setAttribute('aria-haspopup', 'dialog');
+      button.addEventListener('click', () => openPhoto(item, button));
 
-    button.append(image, label);
-    return button;
-  });
-
-  wrapper.replaceChildren(...tiles);
+      const image = document.createElement('img');
+      image.dataset.src = publicUrl(`assets/images/egs/egs${item.id}.webp`);
+      image.alt = item.caption;
+      image.decoding = 'async';
+      image.width = item.id === 1 ? 805 : 480;
+      image.height = item.id === 1 ? 978 : 584;
+      button.append(image);
+      grid.append(button);
+    }
+    group.append(heading, grid);
+    wrapper.append(group);
+  }
 
   // Publications and services load above the gallery and can move it several screens down.
   await contentReady;
@@ -645,7 +665,7 @@ setupEmailCopy();
 const contentReady = setupContent();
 setupGallery(contentReady);
 
-const footer = document.querySelector('.site-footer');
+const footer = document.querySelector('.site-footer span');
 if (footer) {
   footer.textContent = `Last edited on ${__LAST_EDITED__}.`;
 }

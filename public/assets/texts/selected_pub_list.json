@@ -9,7 +9,8 @@
         "theme": "Speech"
     },
     {
-        "venue": "Proc. ICLR (Oral)",
+        "venue": "Proc. ICLR",
+        "oral": true,
         "title": "Zipformer: A faster and better encoder for automatic speech recognition",
         "link": "https://openreview.net/forum?id=9WD9KwssyT",
         "author": "Zengwei Yao, Liyong Guo, Xiaoyu Yang, Wei Kang, Fangjun Kuang, Yifan Yang, Zengrui Jin, Long Lin, Daniel Povey",
@@ -33,7 +34,8 @@
         "theme": "Speech"
     },
     {
-        "venue": "Proc. IEEE ICASSP (Oral)",
+        "venue": "Proc. IEEE ICASSP",
+        "oral": true,
         "title": "Towards Automatic Data Augmentation for Disordered Speech Recognition",
         "link": "https://ieeexplore.ieee.org/document/10447627",
         "author": "Zengrui Jin, Xurong Xie, Tianzi Wang, Mengzhe Geng, Jiajun Deng, Guinan Li, Shujie Hu, Xunying Liu",
@@ -43,6 +45,7 @@
     {
         "venue": "Proc. ICLR",
         "title": "sleep2vec: Unified Cross-Modal Alignment for Heterogeneous Nocturnal Biosignals",
+        "summary": "sleep2vec learns shared representations across different types of nocturnal biosignals.",
         "link": "https://openreview.net/forum?id=DDXhRN66eV",
         "author": "Weixuan Yuan, Zengrui Jin, Yichen Wang, Donglin Xie, Ziyi Ye, Chao Zhang, Xuesong Chen",
         "year": "2026",
