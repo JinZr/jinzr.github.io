@@ -94,24 +94,69 @@ function setupTopAppBarElevation() {
   if (image.complete) revealBanner();
 
   const photo = topAppBar.querySelector('.banner-photo');
+  const dots = topAppBar.querySelector('.app-bar-dots');
+  const context = dots.getContext('2d');
   let collapseRange;
+  let width;
+  let height;
+  let frame;
+
+  const drawDots = (timestamp) => {
+    const time = timestamp / 1000;
+    const wavelength = Math.min(width * 0.74, 470);
+    context.clearRect(0, 0, width, height);
+
+    for (let y = 6; y < height; y += 12) {
+      // Concentrate the wave above the title and stagger nearby rows.
+      const row = (y - height * 0.27) / (height * 0.18);
+      const strength = Math.exp(-row * row);
+      context.globalAlpha = 0.16 + 0.29 * strength;
+      context.beginPath();
+      for (let x = 6; x < width; x += 12) {
+        const phase = 2 * Math.PI * x / wavelength;
+        const wave = 0.7 * Math.sin(phase - time + row * 0.62)
+          + 0.3 * Math.sin(phase * 1.6 - time * 0.5 - row * 0.35);
+        const cy = y + height * 0.115 * strength * wave;
+        const radius = 0.85 + strength * (0.86 + 0.32 * Math.cos(phase - time * 1.5));
+        context.moveTo(x + radius, cy);
+        context.arc(x, cy, radius, 0, 2 * Math.PI);
+      }
+      context.fill();
+    }
+    frame = requestAnimationFrame(drawDots);
+  };
 
   const updateScrolledUnder = () => {
     const scroll = window.scrollY;
     topAppBar.style.setProperty('--app-bar-progress', Math.min(1, Math.max(0, scroll / collapseRange)));
     topAppBar.classList.toggle('scrolled-under', scroll > collapseRange);
     photo.toggleAttribute('hidden', scroll > collapseRange / 2);
+    const animate = scroll < collapseRange && !reducedMotion.matches;
+    if (animate && !frame) frame = requestAnimationFrame(drawDots);
+    if (!animate && frame) {
+      cancelAnimationFrame(frame);
+      frame = null;
+    }
   };
 
   const updateRange = () => {
     // The sticky top offset is the negative collapse distance. Cache it between resizes.
     collapseRange = -parseFloat(getComputedStyle(topAppBar).top);
+    width = dots.clientWidth;
+    height = dots.clientHeight;
+    const scale = Math.min(window.devicePixelRatio, 2);
+    dots.width = Math.round(width * scale);
+    dots.height = Math.round(height * scale);
+    context.scale(scale, scale);
+    context.fillStyle = getComputedStyle(dots).color;
     updateScrolledUnder();
   };
 
   updateRange();
   window.addEventListener('scroll', updateScrolledUnder, { passive: true });
   window.addEventListener('resize', updateRange);
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', updateRange);
+  reducedMotion.addEventListener('change', updateRange);
 }
 
 function setupZoomLock() {

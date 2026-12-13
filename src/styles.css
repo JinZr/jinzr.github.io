@@ -196,20 +196,26 @@ md-text-button,
   z-index: 10;
   overflow: clip;
   height: var(--app-bar-expanded-height);
-  background:
-    linear-gradient(to top, var(--md-sys-color-surface), transparent 55%),
-    radial-gradient(circle, color-mix(in srgb, var(--md-sys-color-outline) 21%, transparent) 0.7px, transparent 1px) 0 0 / 12px 12px
-    var(--md-sys-color-surface);
+  background: var(--md-sys-color-surface);
   box-shadow: none;
   color: var(--md-sys-color-on-surface);
   isolation: isolate;
   transition: box-shadow 350ms var(--motion-standard);
 }
 
+.app-bar-dots,
 .app-bar-art,
 .top-app-bar::after {
   position: absolute;
   inset: 0;
+}
+
+.app-bar-dots {
+  z-index: -3;
+  width: 100%;
+  height: 100%;
+  color: var(--md-sys-color-primary);
+  mask-image: linear-gradient(to top, transparent, #000 55%);
 }
 
 .app-bar-art {
@@ -1455,6 +1461,10 @@ div.service-tile:active {
     font-size: var(--type-title-large-size);
     line-height: var(--type-title-large-line-height);
     transform: none;
+  }
+
+  .app-bar-dots {
+    background: radial-gradient(circle, color-mix(in srgb, var(--md-sys-color-outline) 21%, transparent) 0.7px, transparent 1px) 0 0 / 12px 12px;
   }
 
   .app-bar-art {
